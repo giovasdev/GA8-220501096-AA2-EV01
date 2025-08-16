@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desarrollo de Aplicaciones Móviles para Android - Investigación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        main {
+            background: white;
+            margin: 2rem 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .intro {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .intro h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 3rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            border-radius: 10px;
+            background: #f8f9fa;
+            border-left: 5px solid #3498db;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .section h3 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h3::before {
+            content: "🔹";
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .section p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #3498db;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card h4 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #ecf0f1;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .references {
+            background: #ecf0f1;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .references h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .references a {
+            color: #3498db;
+            text-decoration: none;
+            display: block;
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .references a:hover {
+            background: #d5dbdb;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .content {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Desarrollo de Aplicaciones Móviles para Android</h1>
+            <p class="subtitle">Investigación sobre el Ecosistema Android</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="intro">
+            <h2>Introducción</h2>
+            <p>Esta investigación explora los aspectos fundamentales del desarrollo de aplicaciones móviles para Android, desde los conceptos básicos hasta los componentes esenciales y consideraciones de seguridad.</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h3>¿Qué es Android?</h3>
+                <p>Android es un sistema operativo móvil basado en el kernel de Linux y desarrollado por Google. Fue diseñado principalmente para dispositivos móviles con pantalla táctil como smartphones y tablets, aunque actualmente se utiliza también en Android Auto, Android TV, relojes inteligentes y otros dispositivos.</p>
+                
+                <div class="highlight">
+                    <strong>Características principales:</strong>
+                    <ul class="list">
+                        <li>Sistema operativo de código abierto (AOSP - Android Open Source Project)</li>
+                        <li>Basado en el kernel de Linux</li>
+                        <li>Desarrollado por Google desde 2005</li>
+                        <li>Domina el 70% del mercado de sistemas operativos móviles en 2024</li>
+                        <li>Arquitectura multicapa que incluye aplicaciones, framework, runtime y kernel</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Definición del concepto de APK</h3>
+                <p>APK (Android Package Kit) es el formato de archivo utilizado por Android para distribuir e instalar aplicaciones móviles. Es esencialmente un archivo comprimido que contiene todos los elementos necesarios para ejecutar una aplicación Android.</p>
+                
+                <div class="highlight">
+                    <strong>Componentes de un APK:</strong>
+                    <ul class="list">
+                        <li><strong>AndroidManifest.xml:</strong> Archivo de configuración con permisos y componentes</li>
+                        <li><strong>classes.dex:</strong> Código compilado de la aplicación</li>
+                        <li><strong>resources.arsc:</strong> Recursos compilados (strings, layouts, etc.)</li>
+                        <li><strong>res/:</strong> Carpeta con recursos no compilados</li>
+                        <li><strong>assets/:</strong> Archivos adicionales de la aplicación</li>
+                        <li><strong>META-INF/:</strong> Información de firma digital</li>
+                    </ul>
+                </div>
+                
+                <p>Los APKs son archivos con extensión .apk que pueden instalarse directamente en dispositivos Android o distribuirse a través de Google Play Store y otras tiendas de aplicaciones.</p>
+            </div>
+
+            <div class="section">
+                <h3>¿Qué es el Android SDK?</h3>
+                <p>El Android SDK (Software Development Kit) es un conjunto completo de herramientas de desarrollo que permite a los programadores crear aplicaciones para la plataforma Android.</p>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h4>Componentes principales</h4>
+                        <ul class="list">
+                            <li>Android SDK Platform-Tools</li>
+                            <li>Android SDK Build-Tools</li>
+                            <li>Android SDK Platform</li>
+                            <li>Android Emulator</li>
+                            <li>SDK Manager</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Herramientas incluidas</h4>
+                        <ul class="list">
+                            <li>ADB (Android Debug Bridge)</li>
+                            <li>Fastboot</li>
+                            <li>AAPT (Android Asset Packaging Tool)</li>
+                            <li>ProGuard</li>
+                            <li>Systrace</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <p>El SDK se actualiza regularmente para incluir nuevas APIs, herramientas mejoradas y soporte para las últimas versiones de Android. Es esencial para cualquier desarrollador que quiera crear aplicaciones nativas para Android.</p>
+            </div>
+
+            <div class="section">
+                <h3>Lenguajes de Programación para Android</h3>
+                <p>Android soporta múltiples lenguajes de programación, siendo algunos más recomendados que otros según las directrices oficiales de Google.</p>
+                
+                <div class="highlight">
+                    <strong>Lenguajes principales (2024):</strong>
+                    <ul class="list">
+                        <li><strong>Kotlin:</strong> Lenguaje oficial preferido por Google desde 2019</li>
+                        <li><strong>Java:</strong> Lenguaje tradicional, aún ampliamente utilizado</li>
+                        <li><strong>C/C++:</strong> Para desarrollo nativo usando Android NDK</li>
+                    </ul>
+                </div>
+                
+                <div class="code-block">
+// Ejemplo básico en Kotlin
+class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+        
+        val textView = findViewById&lt;TextView&gt;(R.id.textView)
+        textView.text = "¡Hola Android con Kotlin!"
+    }
+}
+                </div>
+                
+                <p><strong>¿Por qué Kotlin?</strong> Google eligió Kotlin como lenguaje preferido debido a su interoperabilidad con Java, sintaxis más concisa, seguridad de tipos mejorada y características modernas como corrutinas para programación asíncrona.</p>
+            </div>
+
+            <div class="section">
+                <h3>IDEs de Desarrollo para Android</h3>
+                <p>Existen varios entornos de desarrollo integrado (IDEs) para crear aplicaciones Android, cada uno con sus propias ventajas y características.</p>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h4>Android Studio (Oficial)</h4>
+                        <ul class="list">
+                            <li>IDE oficial de Google</li>
+                            <li>Basado en IntelliJ IDEA</li>
+                            <li>Incluye Gemini AI assistant</li>
+                            <li>Emulador integrado</li>
+                            <li>Herramientas de debugging avanzadas</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Alternativas</h4>
+                        <ul class="list">
+                            <li><strong>IntelliJ IDEA:</strong> IDE profesional de JetBrains</li>
+                            <li><strong>Eclipse:</strong> Con plugin ADT (descontinuado)</li>
+                            <li><strong>Visual Studio Code:</strong> Con extensiones para Android</li>
+                            <li><strong>Xamarin:</strong> Para desarrollo multiplataforma</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <p>Android Studio es la opción recomendada ya que está específicamente diseñado para Android, recibe actualizaciones constantes y tiene integración completa con todas las herramientas del ecosistema Android.</p>
+            </div>
+
+            <div class="section">
+                <h3>Android Multiusuario</h3>
+                <p>El concepto de Android multiusuario fue introducido oficialmente en Android 4.2, permitiendo que múltiples usuarios compartan un mismo dispositivo manteniendo sus datos y configuraciones separadas.</p>
+                
+                <div class="highlight">
+                    <strong>Características del sistema multiusuario:</strong>
+                    <ul class="list">
+                        <li><strong>Usuario propietario:</strong> Tiene control total del dispositivo (userID 00)</li>
+                        <li><strong>Usuarios secundarios:</strong> Pueden ser restringidos o no restringidos (userID 10, 11, etc.)</li>
+                        <li><strong>Separación de datos:</strong> Cada usuario tiene su propio espacio de almacenamiento</li>
+                        <li><strong>Procesos en segundo plano:</strong> Hasta 3 usuarios pueden tener procesos activos simultáneamente</li>
+                        <li><strong>Sandboxing mejorado:</strong> Combinación de userID + appID para aislamiento</li>
+                    </ul>
+                </div>
+                
+                <div class="code-block">
+// Estructura de directorios multiusuario
+/data/user/0/com.example.app/     // Usuario propietario
+/data/user/10/com.example.app/    // Usuario secundario 1
+/data/user/11/com.example.app/    // Usuario secundario 2
+                </div>
+                
+                <p>El sistema utiliza una implementación elegante donde el userID se concatena con el appID para crear UIDs únicos de Unix, manteniendo la compatibilidad con el modelo de sandboxing existente.</p>
+            </div>
+
+            <div class="section">
+                <h3>Principio de Mínimo Privilegio</h3>
+                <p>El Principio de Mínimo Privilegio (PoLP - Principle of Least Privilege) es un concepto fundamental de seguridad que establece que cualquier componente del sistema debe tener únicamente los permisos mínimos necesarios para realizar su función.</p>
+                
+                <div class="highlight">
+                    <strong>Implementación en Android:</strong>
+                    <ul class="list">
+                        <li><strong>Permisos de aplicación:</strong> Las apps solo pueden acceder a recursos específicamente declarados</li>
+                        <li><strong>SELinux:</strong> Control de acceso obligatorio a nivel de kernel</li>
+                        <li><strong>Sandboxing:</strong> Cada aplicación ejecuta en su propio espacio aislado</li>
+                        <li><strong>Permisos en tiempo de ejecución:</strong> El usuario controla permisos sensibles</li>
+                    </ul>
+                </div>
+                
+                <div class="code-block">
+// Ejemplo de declaración de permisos en AndroidManifest.xml
+&lt;uses-permission android:name="android.permission.CAMERA" /&gt;
+&lt;uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /&gt;
+&lt;uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" /&gt;
+                </div>
+                
+                <p><strong>Beneficios del PoLP:</strong></p>
+                <ul class="list">
+                    <li>Reduce la superficie de ataque</li>
+                    <li>Minimiza el impacto de vulnerabilidades</li>
+                    <li>Facilita las pruebas de seguridad</li>
+                    <li>Mejora la estabilidad del sistema</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>Componentes Esenciales de una Aplicación Android</h3>
+                <p>Las aplicaciones Android están construidas usando cuatro tipos principales de componentes, cada uno con un propósito específico y ciclo de vida definido.</p>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h4>Activities</h4>
+                        <p>Representan una pantalla individual con interfaz de usuario. Cada Activity es una clase que extiende de Activity o AppCompatActivity.</p>
+                        <ul class="list">
+                            <li>Punto de entrada para interactuar con el usuario</li>
+                            <li>Ciclo de vida bien definido</li>
+                            <li>Pueden iniciar otras Activities</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Services</h4>
+                        <p>Componentes que ejecutan operaciones en segundo plano sin interfaz de usuario.</p>
+                        <ul class="list">
+                            <li>Foreground Services (visibles al usuario)</li>
+                            <li>Background Services (invisibles)</li>
+                            <li>Bound Services (conectados a componentes)</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Broadcast Receivers</h4>
+                        <p>Componentes que responden a anuncios del sistema o de otras aplicaciones.</p>
+                        <ul class="list">
+                            <li>Escuchan eventos del sistema</li>
+                            <li>Pueden ser estáticos o dinámicos</li>
+                            <li>Útiles para notificaciones y actualizaciones</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Content Providers</h4>
+                        <p>Gestionan el acceso a un conjunto estructurado de datos de la aplicación.</p>
+                        <ul class="list">
+                            <li>Interfaz estándar para acceso a datos</li>
+                            <li>Permiten compartir datos entre apps</li>
+                            <li>Controlan permisos de acceso</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="code-block">
+// Ejemplo de Activity básica
+public class MainActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        
+        // Inicialización de la interfaz de usuario
+        initializeUI();
+    }
+    
+    @Override
+    protected void onStart() {
+        super.onStart();
+        // La Activity se vuelve visible
+    }
+    
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // La Activity está en primer plano
+    }
+}
+                </div>
+                
+                <div class="highlight">
+                    <strong>Archivo AndroidManifest.xml:</strong>
+                    <p>Todos estos componentes deben declararse en el AndroidManifest.xml, que actúa como el "certificado de nacimiento" de la aplicación, definiendo:</p>
+                    <ul class="list">
+                        <li>Componentes de la aplicación</li>
+                        <li>Permisos requeridos</li>
+                        <li>Versión mínima de Android</li>
+                        <li>Características de hardware utilizadas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="references">
+                <h3>Referencias y Fuentes</h3>
+                <a href="https://developer.android.com/studio" target="_blank">Android Developers - Android Studio & App Tools</a>
+                <a href="https://developer.android.com/" target="_blank">Android Developers - Official Documentation</a>
+                <a href="https://developer.android.com/guide/components/fundamentals" target="_blank">Android Developers - Application Fundamentals</a>
+                <a href="https://www.linkedin.com/pulse/principle-least-privilege-aosp-android-mohammad-hossein-heydarchi" target="_blank">The Principle of Least Privilege in AOSP and Android</a>
+                <a href="https://en.wikipedia.org/wiki/Principle_of_least_privilege" target="_blank">Wikipedia - Principle of Least Privilege</a>
+                <a href="https://arsenb.wordpress.com/2014/09/30/android-multiuser-model-architecture-and-related-security-threats/" target="_blank">Android Multiuser Model Architecture and Security Threats</a>
+                <a href="https://www.geeksforgeeks.org/android-sdk-and-its-components/" target="_blank">GeeksforGeeks - Android SDK and Components</a>
+                <a href="https://www.netguru.com/blog/best-ides-for-android-development" target="_blank">Best IDEs for Android Development 2025</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Investigación sobre Desarrollo Android. Elaborado con fines educativos by Andres Giovanny Vasco.</p>
+            <p>Fuentes: Android Developers, investigaciones académicas y documentación oficial.</p>
+        </div>
+    </footer>
+</body>
+</html>
